@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useFavorites } from "../../hooks/useFavorites";
 
 type Product = {
   id: number;
@@ -10,6 +13,10 @@ type Product = {
 };
 
 export const ProductCard = ({ product }: { product: Product }) => {
+  const { favorites, toggleFavorite } = useFavorites();
+
+  const isFavorite = favorites.some((p) => p.id === product.id);
+
   return (
     <div className="group bg-white rounded-[12px] border overflow-hidden transition-all duration-300 hover:shadow-lg">
       <div className="relative cursor-pointer xl:w-full h-[250px] bg-[#F5F5F5] overflow-hidden">
@@ -26,31 +33,36 @@ export const ProductCard = ({ product }: { product: Product }) => {
           </span>
         )}
 
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 cursor-pointer group-hover:opacity-100 transition">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition">
           <div className="flex items-center gap-[10px] bg-white px-[12px] py-[6px] rounded-[20px] shadow">
             <span>
-              {" "}
               <Image
                 src="/footer-icon/green-basket-icon.svg"
                 width={20}
                 height={20}
-                alt="search desktop"
+                alt="basket"
               />
             </span>
-            <span>
+
+            <span onClick={() => toggleFavorite(product)}>
               <Image
-                src="/footer-icon/favorite-desktop.svg"
+                src={
+                  isFavorite
+                    ? "/footer-icon/favorite-icon.svg"
+                    : "/footer-icon/favorite-desktop.svg"
+                }
                 width={20}
                 height={20}
-                alt="search desktop"
+                alt="favorite"
               />
             </span>
+
             <span>
               <Image
                 src="/search-desktop.svg"
                 width={20}
                 height={20}
-                alt="search desktop"
+                alt="search"
               />
             </span>
           </div>
@@ -58,7 +70,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
       </div>
 
       <div className="p-[12px] flex flex-col gap-[4px] mt-[25px]">
-        <h3 className="text-[#3D3D3D] text-[15px] font-medium leading-tight">
+        <h3 className="text-[#3D3D3D] text-[15px] font-medium">
           {product.name}
         </h3>
 

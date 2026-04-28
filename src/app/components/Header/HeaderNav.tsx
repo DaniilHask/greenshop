@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 type ListProps = {
   id: number;
@@ -26,14 +27,14 @@ export const HeaderNav = () => {
 
           return (
             <li key={item.id} className="relative h-full flex items-end">
-              <a
+              <Link
                 href={item.href}
                 className={`pb-[18px] text-[#3D3D3D] transition ${
-                  isActive ? "font-bold" : "font-normal"
+                  isActive ? "font-bold text-green-600" : "font-normal"
                 }`}
               >
                 {item.title}
-              </a>
+              </Link>
 
               {isActive && (
                 <span className="absolute bottom-[-6px] left-0 w-full h-[2px] bg-green-600" />

@@ -7,9 +7,8 @@ import { Button } from "../Button/Button";
 import Image from "next/image";
 import { Logo } from "./Logo/Logo";
 import { HeaderNav } from "./HeaderNav";
-import { Modal } from "../Modal/Modal";
 import { ModalLogin } from "../Modal/ModalLogin";
-
+import Link from "next/link";
 export const Header = () => {
   const [search, setSerach] = useState("");
   const [modal, setModal] = useState(false);
@@ -22,7 +21,7 @@ export const Header = () => {
           <div className="hidden xl:flex items-center justify-between w-full h-[60px]">
             <Logo />
             <HeaderNav />
-            <div className="flex gap-[30px]">
+            <div className="flex gap-[30px] items-center">
               <Image
                 src="/search-desktop.svg"
                 width={20}
@@ -35,6 +34,15 @@ export const Header = () => {
                 height={24}
                 alt="Basket"
               />
+
+              <Link href="/favorites">
+                <Image
+                  src={"/footer-icon/favorite-desktop.svg"}
+                  width={18}
+                  height={18}
+                  alt="favorite"
+                />
+              </Link>
 
               <Button
                 variant="green"
