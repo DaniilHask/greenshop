@@ -7,9 +7,12 @@ import { Button } from "../Button/Button";
 import Image from "next/image";
 import { Logo } from "./Logo/Logo";
 import { HeaderNav } from "./HeaderNav";
+import { Modal } from "../Modal/Modal";
+import { ModalLogin } from "../Modal/ModalLogin";
 
 export const Header = () => {
   const [search, setSerach] = useState("");
+  const [modal, setModal] = useState(false);
 
   return (
     <header>
@@ -36,6 +39,7 @@ export const Header = () => {
               <Button
                 variant="green"
                 className="flex gap-1 font-medium py-[7px] px-[17px] rounded-[6px]"
+                onClick={() => setModal(true)}
               >
                 <Image src="/logout.svg" width={20} height={20} alt="Login" />
                 Login
@@ -69,6 +73,7 @@ export const Header = () => {
           </Button>
         </div>
       </Container>
+      {modal && <ModalLogin onClose={() => setModal(false)} />}
     </header>
   );
 };
